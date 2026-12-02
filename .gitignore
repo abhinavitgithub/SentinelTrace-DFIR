@@ -1,0 +1,37 @@
+# Governance & Local Agent Config
+GEMINI.md
+.agents/
+
+# Python
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Databases & Logs
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.log
+!data/linux_auth.log
+reports/uploads/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

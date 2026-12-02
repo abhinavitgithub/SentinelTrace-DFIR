@@ -1,0 +1,62 @@
+{
+  "ips": {
+    "192.0.2.88": {
+      "reputation": "malicious",
+      "category": "brute_force_and_credential_abuse",
+      "confidence": 92,
+      "source": "SentinelTrace-Offline-TI"
+    },
+    "198.51.100.44": {
+      "reputation": "suspicious",
+      "category": "phishing_smtp_relay",
+      "confidence": 85,
+      "source": "SentinelTrace-Offline-TI"
+    },
+    "203.0.113.99": {
+      "reputation": "malicious",
+      "category": "c2_infrastructure",
+      "confidence": 96,
+      "source": "SentinelTrace-Offline-TI"
+    }
+  },
+  "domains": {
+    "telemetry-sync.example": {
+      "reputation": "malicious",
+      "category": "c2_and_exfiltration_domain",
+      "confidence": 95,
+      "source": "SentinelTrace-Offline-TI"
+    },
+    "c2-heartbeat.telemetry-sync.example": {
+      "reputation": "malicious",
+      "category": "c2_beacon_endpoint",
+      "confidence": 97,
+      "source": "SentinelTrace-Offline-TI"
+    },
+    "exfil.telemetry-sync.example": {
+      "reputation": "malicious",
+      "category": "dns_tunneling",
+      "confidence": 94,
+      "source": "SentinelTrace-Offline-TI"
+    },
+    "mail-relay-99.example": {
+      "reputation": "suspicious",
+      "category": "phishing_infrastructure",
+      "confidence": 84,
+      "source": "SentinelTrace-Offline-TI"
+    }
+  },
+  "hashes": {
+    "886e1d727370f872076595de7e7e0a18cd6548b36a58127a8531fda68e6fbba4": {
+      "reputation": "malicious",
+      "family": "Synthetic.TelemetryAgent.Sim",
+      "confidence": 95,
+      "source": "SentinelTrace-Offline-TI"
+    },
+    "751766f87df51a8008abe54e737778c20de08de8712d96d5819bc33696b7361e": {
+      "reputation": "suspicious",
+      "family": "Synthetic.SyncDiagSvc.Sim",
+      "confidence": 88,
+      "source": "SentinelTrace-Offline-TI"
+    }
+  }
+}

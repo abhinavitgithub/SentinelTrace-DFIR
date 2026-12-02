@@ -1,0 +1,49 @@
+From: "Acme Payroll Support" <billing-notices@acme-support.example>
+To: Elena Vance <elena.vance@corp.example>
+Reply-To: reconcile-desk@mail-relay-99.example
+Return-Path: <bounce-4419@mail-relay-99.example>
+Subject: URGENT: Q4 Wire Remittance Verification Required (#INV-88412)
+Date: Wed, 18 Nov 2026 08:15:00 +0000
+Message-ID: <20261118081500.88412@mail-relay-99.example>
+Received: from smtp-out.mail-relay-99.example ([198.51.100.44]) by
+ mx1.corp.example with ESMTPS id q94k22a; Wed, 18 Nov 2026 08:15:00 +0000
+Authentication-Results: mx1.corp.example; spf=fail (mx1.corp.example: domain
+ of billing-notices@acme-support.example does not designate 198.51.100.44 as
+ permitted sender) smtp.mailfrom=mail-relay-99.example; dkim=fail
+ header.d=acme-support.example; dmarc=fail (p=REJECT dis=NONE)
+ header.from=acme-support.example
+X-Originating-IP: [198.51.100.44]
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============7157531806065287015=="
+
+--===============7157531806065287015==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello Elena,
+
+Please review the attached remittance notice immediately to prevent settlemen=
+t delay.
+Reference Portal Token (Base64): aHR0cDovL2Nkbi11cGRhdGUudGVsZW1ldHJ5LXN5bmMu=
+ZXhhbXBsZS9zdGFnZTIvaW52b2ljZV92aWV3ZXIucHMx
+Fallback Diagnostic Tag (Hex): 63322d6865617274626561742e74656c656d657472792d=
+73796e632e6578616d706c65
+Direct Staging Link: http://cdn-update.telemetry-sync.example/portal/login
+
+Regards,
+Acme Payroll Reconciliation Desk
+
+--===============7157531806065287015==
+Content-Type: text/plain
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="remittance_notice_88412.txt"
+MIME-Version: 1.0
+
+IyBTeW50aGV0aWMgYmVuaWduIHRyaWFnZSBhcnRpZmFjdCAoMTAwJSBub24tZXhlY3V0YWJsZSBz
+aW11bGF0aW9uIHRleHQpCiMgTFVSRV9VUkxfQjY0PWFIUjBjRG92TDJOa2JpMTFjR1JoZEdVdWRH
+VnNaVzFsZEhKNUxYTjVibU11WlhoaGJYQnNaUzl6ZEdGblpUSXZhVzUyYjJsalpWOTJhV1YzWlhJ
+dWNITXgKIyBDMl9ET01BSU5fSEVYPTYzMzIyZDY4NjU2MTcyNzQ2MjY1NjE3NDJlNzQ2NTZjNjU2
+ZDY1NzQ3Mjc5MmQ3Mzc5NmU2MzJlNjU3ODYxNmQ3MDZjNjUKU0lNVUxBVEVEX1NUQUdFPXBoaXNo
+aW5nX2F0dGFjaG1lbnRfbHVyZQo=
+
+--===============7157531806065287015==--

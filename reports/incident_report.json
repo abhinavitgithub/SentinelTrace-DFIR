@@ -1,0 +1,1768 @@
+{
+  "case_id": "CASE-2026-001",
+  "generated_utc": "2026-12-02T19:14:52Z",
+  "severity": "CRITICAL",
+  "incident_window_utc": {
+    "start_utc": "2026-11-18T08:16:00Z",
+    "end_utc": "2026-11-18T09:06:40Z"
+  },
+  "executive_summary": {
+    "incident_title": "SentinelTrace-DFIR Investigation Summary (CASE-2026-001)",
+    "lead_analyst": "SOC-Lead-Analyst",
+    "severity": "CRITICAL",
+    "confirmed_findings_count": 11,
+    "hypotheses_count": 4,
+    "summary": "Investigation led by SOC-Lead-Analyst across 6 registered evidence artifact(s), yielding 11 confirmed finding(s) and 4 analytical hypothesis item(s) mapped to MITRE ATT&CK and the Cyber Kill Chain.",
+    "hypothesized_risk": "Analytical hypotheses highlight potential unverified lateral execution or broader campaign attribution requiring targeted endpoint/network verification."
+  },
+  "detection_and_triage": {
+    "evidence_locker_status": "6/6 INTACT",
+    "custody_records": [
+      {
+        "evidence_id": "EVD-FCD8AFBFB839",
+        "case_id": "CASE-2026-001",
+        "file_name": "phishing_sample.eml",
+        "file_path": "D:\\SentinelTrace-DFIR\\data\\phishing_sample.eml",
+        "source_type": "phishing_eml",
+        "sha256": "fcd8afbfb839f8dd12770089602068454bcb982ea9d4d1c4eaa61bb73fe79709",
+        "file_size_bytes": 2183,
+        "ingested_utc": "2026-12-02T18:58:03Z",
+        "collector": "SentinelTrace-Ingestor",
+        "integrity_status": "INTACT"
+      },
+      {
+        "evidence_id": "EVD-23CF9FEE3335",
+        "case_id": "CASE-2026-001",
+        "file_name": "c2_traffic.pcap",
+        "file_path": "D:\\SentinelTrace-DFIR\\data\\c2_traffic.pcap",
+        "source_type": "network_pcap",
+        "sha256": "23cf9fee3335da19e5f3c527247583380d6ef78e0e3ef6424950a72ce88fcee1",
+        "file_size_bytes": 4157,
+        "ingested_utc": "2026-12-02T18:58:03Z",
+        "collector": "SentinelTrace-Ingestor",
+        "integrity_status": "INTACT"
+      },
+      {
+        "evidence_id": "EVD-E29A0EDCBDB5",
+        "case_id": "CASE-2026-001",
+        "file_name": "windows_sysmon_events.csv",
+        "file_path": "D:\\SentinelTrace-DFIR\\data\\windows_sysmon_events.csv",
+        "source_type": "windows_sysmon_csv",
+        "sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001",
+        "file_size_bytes": 6539,
+        "ingested_utc": "2026-12-02T18:58:03Z",
+        "collector": "SentinelTrace-Ingestor",
+        "integrity_status": "INTACT"
+      },
+      {
+        "evidence_id": "EVD-85F2AE5BE7A3",
+        "case_id": "CASE-2026-001",
+        "file_name": "linux_auth.log",
+        "file_path": "D:\\SentinelTrace-DFIR\\data\\linux_auth.log",
+        "source_type": "linux_auth_log",
+        "sha256": "85f2ae5be7a3c32db2ecb8bfb4cb7f8703099c6e7ec36302f21d052c38c25840",
+        "file_size_bytes": 1623,
+        "ingested_utc": "2026-12-02T18:58:03Z",
+        "collector": "SentinelTrace-Ingestor",
+        "integrity_status": "INTACT"
+      },
+      {
+        "evidence_id": "EVD-06B92F4BFD6B",
+        "case_id": "CASE-2026-001",
+        "file_name": "cloud_audit.json",
+        "file_path": "D:\\SentinelTrace-DFIR\\data\\cloud_audit.json",
+        "source_type": "cloud_audit_json",
+        "sha256": "06b92f4bfd6b98c9afdbb42914f58a6ad8ef3014be27e8ff1fdda217d0452246",
+        "file_size_bytes": 1694,
+        "ingested_utc": "2026-12-02T18:58:03Z",
+        "collector": "SentinelTrace-Ingestor",
+        "integrity_status": "INTACT"
+      },
+      {
+        "evidence_id": "EVD-D99FF5138622",
+        "case_id": "CASE-2026-001",
+        "file_name": "kape_triage_bundle.json",
+        "file_path": "D:\\SentinelTrace-DFIR\\data\\kape_triage_bundle.json",
+        "source_type": "kape_triage_json",
+        "sha256": "d99ff51386220b324eef9fd32640bad74d78407827c8b7b9e20b8e41f54bd56d",
+        "file_size_bytes": 2022,
+        "ingested_utc": "2026-12-02T18:58:03Z",
+        "collector": "SentinelTrace-Ingestor",
+        "integrity_status": "INTACT"
+      }
+    ],
+    "email_triage": {
+      "subject": "URGENT: Q4 Wire Remittance Verification Required (#INV-88412)",
+      "auth_results": {
+        "spf": "fail",
+        "dkim": "fail",
+        "dmarc": "fail"
+      },
+      "reply_to_mismatch": true,
+      "decoded_layers_count": 2
+    },
+    "pcap_triage": {
+      "total_packets": 30,
+      "dns_anomalies": 6,
+      "beacon_candidates": 1
+    }
+  },
+  "scoping": {
+    "confirmed_affected_hosts": [
+      "10[.]10[.]20[.]42",
+      "AWS",
+      "EntraID",
+      "ExchangeOnline",
+      "WS-ENG-019",
+      "WS-FIN-042",
+      "srv-app-01"
+    ],
+    "confirmed_affected_identities": [
+      "CORP\\evance",
+      "Elena Vance <elena[.]vance@corp[.]example>",
+      "NT AUTHORITY\\SYSTEM",
+      "admin",
+      "backup_adm",
+      "elena[.]vance@corp[.]example",
+      "root",
+      "svc_deploy",
+      "ubuntu"
+    ],
+    "suspected_unverified_scope": [
+      "WS-ENG-019 full process execution state (no Sysmon process logs collected yet)",
+      "Total volume/contents of staged data potentially exfiltrated prior to PCAP capture"
+    ],
+    "kape_artifacts_corroborated": {
+      "prefetch_entries": 3,
+      "registry_run_keys": 1,
+      "scheduled_tasks": 1,
+      "services": 1
+    }
+  },
+  "chronological_timeline": [
+    {
+      "timestamp_utc": "2026-11-18T08:16:00Z",
+      "source": "cloud_audit.json",
+      "actor_or_host": "EntraID (elena.vance@corp.example)",
+      "event_summary": "[EntraID:UserLoggedIn] country=US mfa=passed risk=low Normal corporate workstation sign-in",
+      "mitre_technique": "T1078.004",
+      "kill_chain_stage": "Exploitation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "06b92f4bfd6b98c9afdbb42914f58a6ad8ef3014be27e8ff1fdda217d0452246"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:17:00Z",
+      "source": "windows_sysmon_events.csv",
+      "actor_or_host": "WS-FIN-042 (CORP\\evance)",
+      "event_summary": "[WindowsSecurity:4624] Interactive workstation unlock",
+      "mitre_technique": "T1078",
+      "kill_chain_stage": "Exploitation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:20:00Z",
+      "source": "linux_auth.log",
+      "actor_or_host": "srv-app-01 (ops_admin)",
+      "event_summary": "[ssh_accepted] Accepted publickey for ops_admin from 10.10.5.12 port 49810 ssh2",
+      "mitre_technique": "T1078",
+      "kill_chain_stage": "Exploitation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "85f2ae5be7a3c32db2ecb8bfb4cb7f8703099c6e7ec36302f21d052c38c25840"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:25:00Z",
+      "source": "windows_sysmon_events.csv",
+      "actor_or_host": "WS-FIN-042 (CORP\\evance)",
+      "event_summary": "[WindowsSecurity:4625] FailureReason=0xC000006A Bad password",
+      "mitre_technique": "T1110.001",
+      "kill_chain_stage": "Exploitation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:25:04Z",
+      "source": "windows_sysmon_events.csv",
+      "actor_or_host": "WS-FIN-042 (CORP\\evance)",
+      "event_summary": "[WindowsSecurity:4625] FailureReason=0xC000006A Bad password",
+      "mitre_technique": "T1110.001",
+      "kill_chain_stage": "Exploitation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:26:05Z",
+      "source": "windows_sysmon_events.csv",
+      "actor_or_host": "WS-FIN-042 (CORP\\evance)",
+      "event_summary": "[WindowsSecurity:4624] RemoteInteractive logon after brute-force burst",
+      "mitre_technique": "T1078",
+      "kill_chain_stage": "Exploitation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:26:06Z",
+      "source": "windows_sysmon_events.csv",
+      "actor_or_host": "WS-FIN-042 (CORP\\evance)",
+      "event_summary": "[WindowsSecurity:4672] PrivilegeList=SeDebugPrivilege SeImpersonatePrivilege",
+      "mitre_technique": "T1078",
+      "kill_chain_stage": "Privilege Escalation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:30:00Z",
+      "source": "windows_sysmon_events.csv",
+      "actor_or_host": "WS-FIN-042 (CORP\\evance)",
+      "event_summary": "[WindowsSecurity:4688] Process creation logged by Windows Security 4688 | Cmd: powershell.exe -NoP -W Hidden -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAnAFMASQBN",
+      "mitre_technique": "T1059.001",
+      "kill_chain_stage": "Exploitation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:30:01Z",
+      "source": "windows_sysmon_events.csv",
+      "actor_or_host": "WS-FIN-042 (CORP\\evance)",
+      "event_summary": "[Sysmon:1] Sysmon ProcessCreate GUID={11111111-2222-3333-4444-555555555555} | Cmd: powershell.exe -NoP -W Hidden -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAnAFMASQBN",
+      "mitre_technique": "T1059.001",
+      "kill_chain_stage": "Exploitation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:31:00Z",
+      "source": "windows_sysmon_events.csv",
+      "actor_or_host": "WS-FIN-042 (CORP\\evance)",
+      "event_summary": "[Sysmon:11] Sysmon FileCreate in user Temp directory",
+      "mitre_technique": "T1105",
+      "kill_chain_stage": "Installation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:33:00Z",
+      "source": "windows_sysmon_events.csv",
+      "actor_or_host": "WS-FIN-042 (CORP\\evance)",
+      "event_summary": "[WindowsSecurity:4698] Scheduled task created for logon persistence | Cmd: schtasks.exe /Create /TN \"TelemetrySyncDaily\" /TR \"C:\\Users\\evance\\AppData\\Local\\Temp\\tele",
+      "mitre_technique": "T1053.005",
+      "kill_chain_stage": "Installation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:34:00Z",
+      "source": "windows_sysmon_events.csv",
+      "actor_or_host": "WS-FIN-042 (NT AUTHORITY\\SYSTEM)",
+      "event_summary": "[WindowsSecurity:7045] ServiceName=SyncDiagSvc ImagePath=C:\\ProgramData\\SyncHelper\\svc_host.exe StartType=auto",
+      "mitre_technique": "T1543.003",
+      "kill_chain_stage": "Installation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:35:00Z",
+      "source": "windows_sysmon_events.csv",
+      "actor_or_host": "WS-FIN-042 (CORP\\evance)",
+      "event_summary": "[Sysmon:13] SetValue: C:\\Users\\evance\\AppData\\Local\\Temp\\telemetry_agent.exe | Cmd: reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v TelemetrySync /t REG_SZ ",
+      "mitre_technique": "T1547.001",
+      "kill_chain_stage": "Installation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:37:00Z",
+      "source": "linux_auth.log",
+      "actor_or_host": "srv-app-01 (root)",
+      "event_summary": "[ssh_failed_password] Failed password for invalid user root from 192.0.2.88 port 52100 ssh2",
+      "mitre_technique": "T1110.001",
+      "kill_chain_stage": "Exploitation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "85f2ae5be7a3c32db2ecb8bfb4cb7f8703099c6e7ec36302f21d052c38c25840"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:37:03Z",
+      "source": "linux_auth.log",
+      "actor_or_host": "srv-app-01 (admin)",
+      "event_summary": "[ssh_failed_password] Failed password for invalid user admin from 192.0.2.88 port 52101 ssh2",
+      "mitre_technique": "T1110.001",
+      "kill_chain_stage": "Exploitation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "85f2ae5be7a3c32db2ecb8bfb4cb7f8703099c6e7ec36302f21d052c38c25840"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:38:10Z",
+      "source": "linux_auth.log",
+      "actor_or_host": "srv-app-01 (svc_deploy)",
+      "event_summary": "[ssh_accepted] Accepted password for svc_deploy from 192.0.2.88 port 52199 ssh2",
+      "mitre_technique": "T1078",
+      "kill_chain_stage": "Exploitation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "85f2ae5be7a3c32db2ecb8bfb4cb7f8703099c6e7ec36302f21d052c38c25840"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:38:11Z",
+      "source": "linux_auth.log",
+      "actor_or_host": "srv-app-01 (unknown)",
+      "event_summary": "[sshd] pam_unix(sshd:session): session opened for user svc_deploy(uid=1004) by (uid=0)",
+      "mitre_technique": "T1078",
+      "kill_chain_stage": "Execution",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "85f2ae5be7a3c32db2ecb8bfb4cb7f8703099c6e7ec36302f21d052c38c25840"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:40:02Z",
+      "source": "linux_auth.log",
+      "actor_or_host": "srv-app-01 (svc_deploy)",
+      "event_summary": "[sudo_command] svc_deploy : user NOT in sudoers ; TTY=pts/1 ; PWD=/home/svc_deploy ; USER=root ; COMMAND=/bin/cat /etc/shadow | Cmd: /bin/cat /etc/shadow",
+      "mitre_technique": "T1548.003",
+      "kill_chain_stage": "Installation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "85f2ae5be7a3c32db2ecb8bfb4cb7f8703099c6e7ec36302f21d052c38c25840"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:41:04Z",
+      "source": "linux_auth.log",
+      "actor_or_host": "srv-app-01 (svc_deploy)",
+      "event_summary": "[sudo_command] svc_deploy : TTY=pts/1 ; PWD=/home/svc_deploy ; USER=root ; COMMAND=/usr/sbin/useradd -m -s /bin/bash backup_adm | Cmd: /usr/sbin/useradd -m -s /bin/bash backup_adm",
+      "mitre_technique": "T1548.003",
+      "kill_chain_stage": "Installation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "85f2ae5be7a3c32db2ecb8bfb4cb7f8703099c6e7ec36302f21d052c38c25840"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:41:05Z",
+      "source": "linux_auth.log",
+      "actor_or_host": "srv-app-01 (backup_adm)",
+      "event_summary": "[local_user_created] new user: name=backup_adm, UID=1009, GID=1009, home=/home/backup_adm, shell=/bin/bash",
+      "mitre_technique": "T1136.001",
+      "kill_chain_stage": "Installation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "85f2ae5be7a3c32db2ecb8bfb4cb7f8703099c6e7ec36302f21d052c38c25840"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:43:00Z",
+      "source": "cloud_audit.json",
+      "actor_or_host": "EntraID (elena.vance@corp.example)",
+      "event_summary": "[EntraID:UserLoggedIn] country=XZ mfa=bypassed_legacy_auth risk=high Impossible travel / legacy IMAP auth bypass from foreign IP 192.0.2.88",
+      "mitre_technique": "T1078.004",
+      "kill_chain_stage": "Exploitation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "06b92f4bfd6b98c9afdbb42914f58a6ad8ef3014be27e8ff1fdda217d0452246"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:45:00Z",
+      "source": "cloud_audit.json",
+      "actor_or_host": "ExchangeOnline (elena.vance@corp.example)",
+      "event_summary": "[ExchangeOnline:New-InboxRule] country=XZ mfa=session_token risk=high RuleName=ArchiveInvoices ForwardTo=archive-drop@mail-relay-99.example DeleteMessage=True",
+      "mitre_technique": "T1114.003",
+      "kill_chain_stage": "Actions on Objectives",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "06b92f4bfd6b98c9afdbb42914f58a6ad8ef3014be27e8ff1fdda217d0452246"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:47:00Z",
+      "source": "cloud_audit.json",
+      "actor_or_host": "AWS (elena.vance@corp.example)",
+      "event_summary": "[AWS:CreateAccessKey] country=XZ mfa=assumed_role risk=high Created secondary IAM access key AKIAIOSFODNN7SYNTHETIC for svc-finance-export",
+      "mitre_technique": "T1098.001",
+      "kill_chain_stage": "Installation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "06b92f4bfd6b98c9afdbb42914f58a6ad8ef3014be27e8ff1fdda217d0452246"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:50:00Z",
+      "source": "windows_sysmon_events.csv",
+      "actor_or_host": "WS-FIN-042 (CORP\\evance)",
+      "event_summary": "[Sysmon:1] Admin share lateral movement command | Cmd: net.exe use \\\\WS-ENG-019\\ADMIN$ /user:CORP\\evance",
+      "mitre_technique": "T1059.001",
+      "kill_chain_stage": "Exploitation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:50:03Z",
+      "source": "windows_sysmon_events.csv",
+      "actor_or_host": "WS-FIN-042 (CORP\\evance)",
+      "event_summary": "[Sysmon:3] Protocol=tcp Outbound SMB connection to internal workstation",
+      "mitre_technique": "T1071.001",
+      "kill_chain_stage": "Command & Control",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "2026-11-18T08:50:05Z",
+      "source": "windows_sysmon_events.csv",
+      "actor_or_host": "WS-ENG-019 (CORP\\evance)",
+      "event_summary": "[WindowsSecurity:4624] Network logon from WS-FIN-042 on WS-ENG-019",
+      "mitre_technique": "T1078",
+      "kill_chain_stage": "Exploitation",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "2026-11-18T09:00:00Z",
+      "source": "windows_sysmon_events.csv",
+      "actor_or_host": "WS-FIN-042 (CORP\\evance)",
+      "event_summary": "[Sysmon:3] Protocol=tcp Periodic outbound HTTP beacon",
+      "mitre_technique": "T1071.001",
+      "kill_chain_stage": "Command & Control",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "2026-11-18T09:00:15Z",
+      "source": "c2_traffic.pcap",
+      "actor_or_host": "10[.]10[.]20[.]42",
+      "event_summary": "High-entropy DNS tunneling query: 656c656e612e76616e636540636f72702e6578616d706c65[.]exfil[.]telemetry-sync[.]example (long_label=48, hex_encoded_payload)",
+      "mitre_technique": "T1048.003",
+      "kill_chain_stage": "Actions on Objectives",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "23cf9fee3335da19e5f3c527247583380d6ef78e0e3ef6424950a72ce88fcee1"
+    },
+    {
+      "timestamp_utc": "2026-11-18T09:00:18Z",
+      "source": "c2_traffic.pcap",
+      "actor_or_host": "10[.]10[.]20[.]42",
+      "event_summary": "High-entropy DNS tunneling query: 494e562d38383431322d776972652d72656d697474616e63[.]exfil[.]telemetry-sync[.]example (long_label=48, hex_encoded_payload)",
+      "mitre_technique": "T1048.003",
+      "kill_chain_stage": "Actions on Objectives",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "23cf9fee3335da19e5f3c527247583380d6ef78e0e3ef6424950a72ce88fcee1"
+    },
+    {
+      "timestamp_utc": "2026-11-18T09:00:40Z",
+      "source": "c2_traffic.pcap",
+      "actor_or_host": "10[.]10[.]20[.]42",
+      "event_summary": "Periodic HTTP beacon GET hxxp://c2-heartbeat[.]telemetry-sync[.]example:8080/api/v1/beacon?host=WS-FIN-042&seq=1",
+      "mitre_technique": "T1071.001",
+      "kill_chain_stage": "Command & Control",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "23cf9fee3335da19e5f3c527247583380d6ef78e0e3ef6424950a72ce88fcee1"
+    },
+    {
+      "timestamp_utc": "2026-11-18T09:01:00Z",
+      "source": "windows_sysmon_events.csv",
+      "actor_or_host": "WS-FIN-042 (CORP\\evance)",
+      "event_summary": "[Sysmon:3] Protocol=tcp Periodic outbound HTTP beacon",
+      "mitre_technique": "T1071.001",
+      "kill_chain_stage": "Command & Control",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "2026-11-18T09:01:40Z",
+      "source": "c2_traffic.pcap",
+      "actor_or_host": "10[.]10[.]20[.]42",
+      "event_summary": "Periodic HTTP beacon GET hxxp://c2-heartbeat[.]telemetry-sync[.]example:8080/api/v1/beacon?host=WS-FIN-042&seq=2",
+      "mitre_technique": "T1071.001",
+      "kill_chain_stage": "Command & Control",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "23cf9fee3335da19e5f3c527247583380d6ef78e0e3ef6424950a72ce88fcee1"
+    },
+    {
+      "timestamp_utc": "2026-11-18T09:02:00Z",
+      "source": "windows_sysmon_events.csv",
+      "actor_or_host": "WS-FIN-042 (CORP\\evance)",
+      "event_summary": "[Sysmon:3] Protocol=tcp Periodic outbound HTTP beacon",
+      "mitre_technique": "T1071.001",
+      "kill_chain_stage": "Command & Control",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "2026-11-18T09:03:00Z",
+      "source": "windows_sysmon_events.csv",
+      "actor_or_host": "WS-FIN-042 (CORP\\evance)",
+      "event_summary": "[Sysmon:3] Protocol=tcp Periodic outbound HTTP beacon",
+      "mitre_technique": "T1071.001",
+      "kill_chain_stage": "Command & Control",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "2026-11-18T09:06:40Z",
+      "source": "Cross-Source Correlation",
+      "actor_or_host": "WS-ENG-019 / External Actor",
+      "event_summary": "Analytical hypotheses requiring additional endpoint/network scoping beyond currently ingested telemetry.",
+      "mitre_technique": "T1021.002",
+      "kill_chain_stage": "Actions on Objectives",
+      "epistemic_status": "HYPOTHESIS",
+      "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001"
+    },
+    {
+      "timestamp_utc": "Wed, 18 Nov 2026 08:15:00 +0000",
+      "source": "phishing_sample.eml",
+      "actor_or_host": "Elena Vance <elena[.]vance@corp[.]example>",
+      "event_summary": "Spearphishing email 'URGENT: Q4 Wire Remittance Verification Required (#INV-88412)' delivered with SPF=fail, DKIM=fail, DMARC=fail and spoofed Reply-To.",
+      "mitre_technique": "T1566.001",
+      "kill_chain_stage": "Delivery",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "evidence_sha256": "fcd8afbfb839f8dd12770089602068454bcb982ea9d4d1c4eaa61bb73fe79709"
+    }
+  ],
+  "indicators_of_compromise": {
+    "urls_defanged": [
+      "hxxp://c2-heartbeat[.]telemetry-sync[.]example:8080/api/v1/beacon?host=WS-FIN-042&seq=1",
+      "hxxp://c2-heartbeat[.]telemetry-sync[.]example:8080/api/v1/beacon?host=WS-FIN-042&seq=2",
+      "hxxp://c2-heartbeat[.]telemetry-sync[.]example:8080/api/v1/beacon?host=WS-FIN-042&seq=3",
+      "hxxp://c2-heartbeat[.]telemetry-sync[.]example:8080/api/v1/beacon?host=WS-FIN-042&seq=4",
+      "hxxp://c2-heartbeat[.]telemetry-sync[.]example:8080/api/v1/beacon?host=WS-FIN-042&seq=5",
+      "hxxp://c2-heartbeat[.]telemetry-sync[.]example:8080/api/v1/beacon?host=WS-FIN-042&seq=6",
+      "hxxp://c2-heartbeat[.]telemetry-sync[.]example:8080/api/v1/beacon?host=WS-FIN-042&seq=7",
+      "hxxp://cdn-update[.]telemetry-sync[.]example/portal/login",
+      "hxxp://cdn-update[.]telemetry-sync[.]example/stage2/invoice_viewer.ps1"
+    ],
+    "domains_defanged": [
+      "494e562d38383431322d776972652d72656d697474616e63[.]exfil[.]telemetry-sync[.]example",
+      "63322d73657373696f6e2d393931322d636865636b696e[.]exfil[.]telemetry-sync[.]example",
+      "656c656e612e76616e636540636f72702e6578616d706c65[.]exfil[.]telemetry-sync[.]example",
+      "657866696c2d626c6f636b2d3030362d66696e616e6365[.]exfil[.]telemetry-sync[.]example",
+      "6b65793d414b4941494f53464f444e4e3753594e544845[.]exfil[.]telemetry-sync[.]example",
+      "7376635f6465706c6f793a31302e31302e33302e31353a70[.]exfil[.]telemetry-sync[.]example",
+      "acme-support[.]example",
+      "c2-heartbeat[.]telemetry-sync[.]example",
+      "cdn-update[.]telemetry-sync[.]example",
+      "mail-relay-99[.]example",
+      "mx1[.]corp[.]example",
+      "smtp-out[.]mail-relay-99[.]example"
+    ],
+    "ips_defanged": [
+      "192[.]0[.]2[.]88",
+      "198[.]51[.]100[.]44",
+      "203[.]0[.]113[.]99"
+    ],
+    "sha256_hashes": [
+      "46811d15a55e80152cb0e4c113cef6be44cc805ebdce3a19b9c1dba06c7def23",
+      "751766f87df51a8008abe54e737778c20de08de8712d96d5819bc33696b7361e",
+      "886e1d727370f872076595de7e7e0a18cd6548b36a58127a8531fda68e6fbba4"
+    ],
+    "persistence_artifacts": [
+      "C:\\Users\\evance\\AppData\\Local\\Temp\\telemetry_agent.exe",
+      "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\TelemetrySync",
+      "SyncDiagSvc",
+      "\\TelemetrySyncDaily"
+    ]
+  },
+  "containment_and_eradication_playbook": {
+    "case_id": "CASE-2026-001",
+    "generated_utc": "2026-12-02T19:14:52Z",
+    "playbooks": [
+      {
+        "playbook_id": "SOAR-001",
+        "title": "Phishing Delivery Quarantine & Sender Infrastructure Block",
+        "mitre_technique_id": "T1566.001",
+        "mitre_technique_name": "Phishing: Spearphishing Attachment",
+        "epistemic_status": "CONFIRMED_FINDING",
+        "priority": "P2-HIGH",
+        "target_hosts": [],
+        "target_users": [
+          "Elena Vance <elena[.]vance@corp[.]example>"
+        ],
+        "target_indicators_defanged": [
+          "198[.]51[.]100[.]44",
+          "acme-support[.]example",
+          "c2-heartbeat[.]telemetry-sync[.]example",
+          "cdn-update[.]telemetry-sync[.]example",
+          "hxxp://cdn-update[.]telemetry-sync[.]example/portal/login",
+          "hxxp://cdn-update[.]telemetry-sync[.]example/stage2/invoice_viewer.ps1",
+          "mail-relay-99[.]example",
+          "mx1[.]corp[.]example",
+          "smtp-out[.]mail-relay-99[.]example"
+        ],
+        "steps": [
+          {
+            "step_id": "PB-01-01",
+            "phase": "IMMEDIATE_CONTAINMENT",
+            "category": "Email",
+            "action_title": "Quarantine Phishing Message Tenant-Wide",
+            "description": "Purge or soft-delete matching Message-ID and subject across all enterprise mailboxes.",
+            "command_or_checklist": "New-ComplianceSearchAction -SearchName 'Phish_INV88412' -Purge -PurgeType SoftDelete",
+            "reversible": true
+          },
+          {
+            "step_id": "PB-01-02",
+            "phase": "IMMEDIATE_CONTAINMENT",
+            "category": "Network",
+            "action_title": "Block Phishing Relay & Lure Domains",
+            "description": "Add originating SMTP relay IP and decoded staging URLs/domains to Secure Email & Web Gateways.",
+            "command_or_checklist": "secops-gw block-list add --type domain,ip --indicators 198[.]51[.]100[.]44,acme-support[.]example,c2-heartbeat[.]telemetry-sync[.]example,cdn-update[.]telemetry-sync[.]example,hxxp://cdn-update[.]telemetry-sync[.]example/portal/login,hxxp://cdn-update[.]telemetry-sync[.]example/stage2/invoice_viewer.ps1",
+            "reversible": true
+          }
+        ]
+      },
+      {
+        "playbook_id": "SOAR-002",
+        "title": "Obfuscated Payload Staging & URL Sinkhole Playbook",
+        "mitre_technique_id": "T1027",
+        "mitre_technique_name": "Obfuscated Files or Information",
+        "epistemic_status": "CONFIRMED_FINDING",
+        "priority": "P2-HIGH",
+        "target_hosts": [],
+        "target_users": [
+          "Elena Vance <elena[.]vance@corp[.]example>"
+        ],
+        "target_indicators_defanged": [
+          "hxxp://cdn-update[.]telemetry-sync[.]example/portal/login",
+          "hxxp://cdn-update[.]telemetry-sync[.]example/stage2/invoice_viewer.ps1",
+          "acme-support[.]example",
+          "c2-heartbeat[.]telemetry-sync[.]example",
+          "cdn-update[.]telemetry-sync[.]example",
+          "mail-relay-99[.]example",
+          "mx1[.]corp[.]example",
+          "smtp-out[.]mail-relay-99[.]example"
+        ],
+        "steps": [
+          {
+            "step_id": "PB-02-01",
+            "phase": "IMMEDIATE_CONTAINMENT",
+            "category": "Network",
+            "action_title": "Sinkhole Decoded Staging Domains",
+            "description": "Redirect decoded staging domains to internal DNS sinkhole and block HTTP egress.",
+            "command_or_checklist": "dns-sinkhole add --domains hxxp://cdn-update[.]telemetry-sync[.]example/portal/login,hxxp://cdn-update[.]telemetry-sync[.]example/stage2/invoice_viewer.ps1,acme-support[.]example,c2-heartbeat[.]telemetry-sync[.]example,cdn-update[.]telemetry-sync[.]example,mail-relay-99[.]example --action NXDOMAIN_LOG",
+            "reversible": true
+          }
+        ]
+      },
+      {
+        "playbook_id": "SOAR-003",
+        "title": "Phishing Delivery Quarantine & Sender Infrastructure Block",
+        "mitre_technique_id": "T1566.002",
+        "mitre_technique_name": "Phishing: Spearphishing Link",
+        "epistemic_status": "HYPOTHESIS",
+        "priority": "P3-MEDIUM",
+        "target_hosts": [],
+        "target_users": [
+          "Elena Vance <elena[.]vance@corp[.]example>"
+        ],
+        "target_indicators_defanged": [
+          "hxxp://cdn-update[.]telemetry-sync[.]example/portal/login",
+          "hxxp://cdn-update[.]telemetry-sync[.]example/stage2/invoice_viewer.ps1"
+        ],
+        "steps": [
+          {
+            "step_id": "PB-03-01",
+            "phase": "TRIAGE_VERIFICATION",
+            "category": "Email",
+            "action_title": "Quarantine Phishing Message Tenant-Wide",
+            "description": "Purge or soft-delete matching Message-ID and subject across all enterprise mailboxes.",
+            "command_or_checklist": "New-ComplianceSearchAction -SearchName 'Phish_INV88412' -Purge -PurgeType SoftDelete",
+            "reversible": true
+          },
+          {
+            "step_id": "PB-03-02",
+            "phase": "TRIAGE_VERIFICATION",
+            "category": "Network",
+            "action_title": "Block Phishing Relay & Lure Domains",
+            "description": "Add originating SMTP relay IP and decoded staging URLs/domains to Secure Email & Web Gateways.",
+            "command_or_checklist": "secops-gw block-list add --type domain,ip --indicators hxxp://cdn-update[.]telemetry-sync[.]example/portal/login,hxxp://cdn-update[.]telemetry-sync[.]example/stage2/invoice_viewer.ps1",
+            "reversible": true
+          }
+        ]
+      },
+      {
+        "playbook_id": "SOAR-004",
+        "title": "Brute-Force & Compromised Credential Containment",
+        "mitre_technique_id": "T1110.001",
+        "mitre_technique_name": "Brute Force: Password Guessing",
+        "epistemic_status": "CONFIRMED_FINDING",
+        "priority": "P1-CRITICAL",
+        "target_hosts": [
+          "WS-FIN-042"
+        ],
+        "target_users": [
+          "CORP\\evance"
+        ],
+        "target_indicators_defanged": [
+          "192[.]0[.]2[.]88"
+        ],
+        "steps": [
+          {
+            "step_id": "PB-04-01",
+            "phase": "IMMEDIATE_CONTAINMENT",
+            "category": "Identity",
+            "action_title": "Revoke Active Sessions & Reset Compromised Account Credentials",
+            "description": "Force sign-out across AD/Entra ID and rotate passwords for affected accounts.",
+            "command_or_checklist": "Revoke-MgUserSignInSession -UserId 'CORP\\evance' ; Reset-ADAccountPassword -Identity 'CORP\\evance'",
+            "reversible": true
+          },
+          {
+            "step_id": "PB-04-02",
+            "phase": "IMMEDIATE_CONTAINMENT",
+            "category": "Network",
+            "action_title": "Block Brute-Force Source IPs at Perimeter Firewall",
+            "description": "Apply temporary deny rule for external brute-force source IP addresses.",
+            "command_or_checklist": "fw-ctl rule add --direction inbound --action deny --src 192[.]0[.]2[.]88",
+            "reversible": true
+          }
+        ]
+      },
+      {
+        "playbook_id": "SOAR-005",
+        "title": "Host Isolation & Encoded PowerShell Triage",
+        "mitre_technique_id": "T1059.001",
+        "mitre_technique_name": "Command and Scripting Interpreter: PowerShell",
+        "epistemic_status": "CONFIRMED_FINDING",
+        "priority": "P2-HIGH",
+        "target_hosts": [
+          "WS-FIN-042"
+        ],
+        "target_users": [
+          "CORP\\evance"
+        ],
+        "target_indicators_defanged": [
+          "203[.]0[.]113[.]99",
+          "203[.]0[.]113[.]99"
+        ],
+        "steps": [
+          {
+            "step_id": "PB-05-01",
+            "phase": "IMMEDIATE_CONTAINMENT",
+            "category": "Endpoint",
+            "action_title": "Network-Isolate Compromised Workstation via EDR",
+            "description": "Place affected endpoint in reversible host containment allowing only EDR/forensic management traffic.",
+            "command_or_checklist": "edr-ctl isolate --hosts WS-FIN-042 --preserve-forensic-channel",
+            "reversible": true
+          },
+          {
+            "step_id": "PB-05-02",
+            "phase": "TRIAGE_VERIFICATION",
+            "category": "Endpoint",
+            "action_title": "Acquire Memory Image & PowerShell ScriptBlock Logs",
+            "description": "Collect volatile memory and Microsoft-Windows-PowerShell/Operational EVTX before remediation.",
+            "command_or_checklist": "kape-collect --target WS-FIN-042 --modules Memory,PowerShellLogs,Evtx",
+            "reversible": true
+          }
+        ]
+      },
+      {
+        "playbook_id": "SOAR-006",
+        "title": "Endpoint Persistence Eradication (Tasks, Services & Run Keys)",
+        "mitre_technique_id": "T1053.005",
+        "mitre_technique_name": "Scheduled Task/Job: Scheduled Task",
+        "epistemic_status": "CONFIRMED_FINDING",
+        "priority": "P1-CRITICAL",
+        "target_hosts": [
+          "WS-FIN-042"
+        ],
+        "target_users": [
+          "CORP\\evance",
+          "NT AUTHORITY\\SYSTEM"
+        ],
+        "target_indicators_defanged": [
+          "C:\\Users\\evance\\AppData\\Local\\Temp\\telemetry_agent.exe",
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\TelemetrySync",
+          "SyncDiagSvc",
+          "\\TelemetrySyncDaily"
+        ],
+        "steps": [
+          {
+            "step_id": "PB-06-01",
+            "phase": "ERADICATION",
+            "category": "Persistence",
+            "action_title": "Remove Malicious Scheduled Task",
+            "description": "Disable and delete unauthorized scheduled task TelemetrySyncDaily.",
+            "command_or_checklist": "schtasks /Delete /TN \"\\TelemetrySyncDaily\" /F",
+            "reversible": true
+          },
+          {
+            "step_id": "PB-06-02",
+            "phase": "ERADICATION",
+            "category": "Persistence",
+            "action_title": "Stop & Delete Unauthorized Windows Service",
+            "description": "Halt and unregister SyncDiagSvc service created via Event 7045.",
+            "command_or_checklist": "sc stop SyncDiagSvc ; sc delete SyncDiagSvc",
+            "reversible": true
+          },
+          {
+            "step_id": "PB-06-03",
+            "phase": "ERADICATION",
+            "category": "Persistence",
+            "action_title": "Remove Registry Run Key & Quarantine Staged Binary",
+            "description": "Delete HKCU Run persistence value and preserve binary hash copy in quarantine.",
+            "command_or_checklist": "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" /v TelemetrySync /f",
+            "reversible": true
+          }
+        ]
+      },
+      {
+        "playbook_id": "SOAR-007",
+        "title": "SMB Lateral Movement Containment & Target Host Verification",
+        "mitre_technique_id": "T1021.002",
+        "mitre_technique_name": "Remote Services: SMB/Windows Admin Shares",
+        "epistemic_status": "CONFIRMED_FINDING",
+        "priority": "P2-HIGH",
+        "target_hosts": [
+          "WS-ENG-019",
+          "WS-FIN-042"
+        ],
+        "target_users": [
+          "CORP\\evance"
+        ],
+        "target_indicators_defanged": [
+          "10[.]10[.]20[.]19"
+        ],
+        "steps": [
+          {
+            "step_id": "PB-07-01",
+            "phase": "IMMEDIATE_CONTAINMENT",
+            "category": "Endpoint",
+            "action_title": "Restrict East-West SMB/WinRM & Isolate Target Host",
+            "description": "Isolate lateral target workstation pending KAPE/Sysmon verification.",
+            "command_or_checklist": "edr-ctl isolate --hosts WS-ENG-019,WS-FIN-042 --block-smb-east-west",
+            "reversible": true
+          }
+        ]
+      },
+      {
+        "playbook_id": "SOAR-008",
+        "title": "SMB Lateral Movement Containment & Target Host Verification",
+        "mitre_technique_id": "T1021.002",
+        "mitre_technique_name": "Remote Services: SMB/Windows Admin Shares",
+        "epistemic_status": "HYPOTHESIS",
+        "priority": "P3-MEDIUM",
+        "target_hosts": [
+          "WS-ENG-019"
+        ],
+        "target_users": [
+          "CORP\\evance"
+        ],
+        "target_indicators_defanged": [],
+        "steps": [
+          {
+            "step_id": "PB-08-01",
+            "phase": "TRIAGE_VERIFICATION",
+            "category": "Endpoint",
+            "action_title": "Restrict East-West SMB/WinRM & Isolate Target Host",
+            "description": "Isolate lateral target workstation pending KAPE/Sysmon verification.",
+            "command_or_checklist": "edr-ctl isolate --hosts WS-ENG-019 --block-smb-east-west",
+            "reversible": true
+          }
+        ]
+      },
+      {
+        "playbook_id": "SOAR-009",
+        "title": "Linux Compromised Account & Backdoor User Eradication",
+        "mitre_technique_id": "T1548.003",
+        "mitre_technique_name": "Abuse Elevation Control Mechanism: Sudo and Sudo Caching",
+        "epistemic_status": "CONFIRMED_FINDING",
+        "priority": "P1-CRITICAL",
+        "target_hosts": [
+          "srv-app-01"
+        ],
+        "target_users": [
+          "admin",
+          "backup_adm",
+          "root",
+          "svc_deploy",
+          "ubuntu"
+        ],
+        "target_indicators_defanged": [
+          "192[.]0[.]2[.]88"
+        ],
+        "steps": [
+          {
+            "step_id": "PB-09-01",
+            "phase": "IMMEDIATE_CONTAINMENT",
+            "category": "Identity",
+            "action_title": "Lock Compromised Service Account & Unauthorized Local User",
+            "description": "Disable SSH password auth, lock svc_deploy and backdoor account backup_adm, and terminate active sessions.",
+            "command_or_checklist": "sudo usermod -L svc_deploy && sudo usermod -L backup_adm && sudo pkill -u svc_deploy",
+            "reversible": true
+          },
+          {
+            "step_id": "PB-09-02",
+            "phase": "ERADICATION",
+            "category": "Persistence",
+            "action_title": "Audit Sudoers, Authorized Keys & Remove Backdoor Account",
+            "description": "Verify /etc/sudoers, inspect ~/.ssh/authorized_keys, and remove unauthorized backup_adm account after imaging.",
+            "command_or_checklist": "sudo deluser --remove-home backup_adm",
+            "reversible": true
+          }
+        ]
+      },
+      {
+        "playbook_id": "SOAR-010",
+        "title": "Cloud Mailbox Forwarding Rule & IAM Key Remediation",
+        "mitre_technique_id": "T1114.003",
+        "mitre_technique_name": "Email Collection: Email Forwarding Rule",
+        "epistemic_status": "CONFIRMED_FINDING",
+        "priority": "P1-CRITICAL",
+        "target_hosts": [
+          "AWS",
+          "EntraID",
+          "ExchangeOnline"
+        ],
+        "target_users": [
+          "elena[.]vance@corp[.]example"
+        ],
+        "target_indicators_defanged": [
+          "192[.]0[.]2[.]88",
+          "archive-drop@mail-relay-99[.]example"
+        ],
+        "steps": [
+          {
+            "step_id": "PB-10-01",
+            "phase": "IMMEDIATE_CONTAINMENT",
+            "category": "Identity",
+            "action_title": "Disable Legacy Auth & Revoke Cloud Refresh Tokens",
+            "description": "Block legacy IMAP/POP/Basic auth in Conditional Access and invalidate all Entra ID sessions.",
+            "command_or_checklist": "Revoke-MgUserSignInSession -UserId 'elena[.]vance@corp[.]example'",
+            "reversible": true
+          },
+          {
+            "step_id": "PB-10-02",
+            "phase": "ERADICATION",
+            "category": "Email",
+            "action_title": "Remove Unauthorized Exchange Forwarding Rule",
+            "description": "Delete malicious New-InboxRule forwarding mail to external relay domain.",
+            "command_or_checklist": "Remove-InboxRule -Mailbox 'elena[.]vance@corp[.]example' -Identity 'ArchiveInvoices' -Confirm:$false",
+            "reversible": true
+          },
+          {
+            "step_id": "PB-10-03",
+            "phase": "ERADICATION",
+            "category": "Identity",
+            "action_title": "Deactivate Unauthorized AWS IAM Access Key",
+            "description": "Deactivate and delete newly minted IAM access keys created from anomalous IP.",
+            "command_or_checklist": "aws iam update-access-key --access-key-id AKIAIOSFODNN7SYNTHETIC --status Inactive",
+            "reversible": true
+          }
+        ]
+      },
+      {
+        "playbook_id": "SOAR-011",
+        "title": "C2 HTTP Beaconing Perimeter Egress Block",
+        "mitre_technique_id": "T1071.001",
+        "mitre_technique_name": "Application Layer Protocol: Web Protocols",
+        "epistemic_status": "CONFIRMED_FINDING",
+        "priority": "P1-CRITICAL",
+        "target_hosts": [
+          "WS-FIN-042"
+        ],
+        "target_users": [
+          "CORP\\evance"
+        ],
+        "target_indicators_defanged": [
+          "203[.]0[.]113[.]99"
+        ],
+        "steps": [
+          {
+            "step_id": "PB-11-01",
+            "phase": "IMMEDIATE_CONTAINMENT",
+            "category": "Network",
+            "action_title": "Block C2 Destination IP & Port at Perimeter Firewall",
+            "description": "Deny outbound TCP/8080 and TCP/443 traffic to confirmed C2 IP/domain and terminate active NAT states.",
+            "command_or_checklist": "fw-ctl rule add --direction outbound --action deny --dst 203[.]0[.]113[.]99",
+            "reversible": true
+          }
+        ]
+      },
+      {
+        "playbook_id": "SOAR-012",
+        "title": "Cross-Platform Valid Account Audit & Token Revocation",
+        "mitre_technique_id": "T1078",
+        "mitre_technique_name": "Valid Accounts",
+        "epistemic_status": "HYPOTHESIS",
+        "priority": "P2-HIGH",
+        "target_hosts": [
+          "AWS",
+          "EntraID",
+          "ExchangeOnline",
+          "WS-ENG-019",
+          "WS-FIN-042",
+          "srv-app-01"
+        ],
+        "target_users": [
+          "CORP\\evance",
+          "svc_deploy",
+          "elena[.]vance@corp[.]example"
+        ],
+        "target_indicators_defanged": [
+          "192[.]0[.]2[.]88"
+        ],
+        "steps": [
+          {
+            "step_id": "PB-12-01",
+            "phase": "TRIAGE_VERIFICATION",
+            "category": "Identity",
+            "action_title": "Audit All Privileged & Cross-Platform Logons",
+            "description": "Review AD, SSH, and Cloud sign-in telemetry for affected accounts since incident onset.",
+            "command_or_checklist": "identity-audit export --users 'CORP\\evance,svc_deploy,elena[.]vance@corp[.]example' --since-hours 72",
+            "reversible": true
+          }
+        ]
+      },
+      {
+        "playbook_id": "SOAR-013",
+        "title": "DNS Tunneling Sinkhole & Egress Enforcement",
+        "mitre_technique_id": "T1048.003",
+        "mitre_technique_name": "Exfiltration Over Alternative Protocol: DNS",
+        "epistemic_status": "CONFIRMED_FINDING",
+        "priority": "P2-HIGH",
+        "target_hosts": [
+          "10[.]10[.]20[.]42"
+        ],
+        "target_users": [],
+        "target_indicators_defanged": [
+          "494e562d38383431322d776972652d72656d697474616e63[.]exfil[.]telemetry-sync[.]example",
+          "63322d73657373696f6e2d393931322d636865636b696e[.]exfil[.]telemetry-sync[.]example",
+          "656c656e612e76616e636540636f72702e6578616d706c65[.]exfil[.]telemetry-sync[.]example",
+          "657866696c2d626c6f636b2d3030362d66696e616e6365[.]exfil[.]telemetry-sync[.]example",
+          "6b65793d414b4941494f53464f444e4e3753594e544845[.]exfil[.]telemetry-sync[.]example",
+          "7376635f6465706c6f793a31302e31302e33302e31353a70[.]exfil[.]telemetry-sync[.]example"
+        ],
+        "steps": [
+          {
+            "step_id": "PB-14-01",
+            "phase": "IMMEDIATE_CONTAINMENT",
+            "category": "Network",
+            "action_title": "Sinkhole Exfiltration Parent Domain",
+            "description": "Sinkhole exfil.telemetry-sync.example and enforce internal-only recursive DNS resolution.",
+            "command_or_checklist": "dns-sinkhole add --domains 494e562d38383431322d776972652d72656d697474616e63[.]exfil[.]telemetry-sync[.]example,63322d73657373696f6e2d393931322d636865636b696e[.]exfil[.]telemetry-sync[.]example,656c656e612e76616e636540636f72702e6578616d706c65[.]exfil[.]telemetry-sync[.]example,657866696c2d626c6f636b2d3030362d66696e616e6365[.]exfil[.]telemetry-sync[.]example,6b65793d414b4941494f53464f444e4e3753594e544845[.]exfil[.]telemetry-sync[.]example,7376635f6465706c6f793a31302e31302e33302e31353a70[.]exfil[.]telemetry-sync[.]example --alert-on-hit",
+            "reversible": true
+          }
+        ]
+      },
+      {
+        "playbook_id": "SOAR-014",
+        "title": "Exfiltration Impact Scoping & DLP Audit",
+        "mitre_technique_id": "T1041",
+        "mitre_technique_name": "Exfiltration Over C2 Channel",
+        "epistemic_status": "HYPOTHESIS",
+        "priority": "P2-HIGH",
+        "target_hosts": [
+          "10[.]10[.]20[.]42"
+        ],
+        "target_users": [],
+        "target_indicators_defanged": [
+          "203[.]0[.]113[.]99",
+          "494e562d38383431322d776972652d72656d697474616e63[.]exfil[.]telemetry-sync[.]example",
+          "63322d73657373696f6e2d393931322d636865636b696e[.]exfil[.]telemetry-sync[.]example",
+          "656c656e612e76616e636540636f72702e6578616d706c65[.]exfil[.]telemetry-sync[.]example",
+          "657866696c2d626c6f636b2d3030362d66696e616e6365[.]exfil[.]telemetry-sync[.]example",
+          "6b65793d414b4941494f53464f444e4e3753594e544845[.]exfil[.]telemetry-sync[.]example",
+          "7376635f6465706c6f793a31302e31302e33302e31353a70[.]exfil[.]telemetry-sync[.]example",
+          "c2-heartbeat[.]telemetry-sync[.]example"
+        ],
+        "steps": [
+          {
+            "step_id": "PB-15-01",
+            "phase": "TRIAGE_VERIFICATION",
+            "category": "Network",
+            "action_title": "Quantify Outbound Data Volume & Review DLP Logs",
+            "description": "Correlate NetFlow/proxy byte counts and decode captured DNS query payloads to bound data loss.",
+            "command_or_checklist": "siem-hunt export --dst 203[.]0[.]113[.]99,494e562d38383431322d776972652d72656d697474616e63[.]exfil[.]telemetry-sync[.]example,63322d73657373696f6e2d393931322d636865636b696e[.]exfil[.]telemetry-sync[.]example,656c656e612e76616e636540636f72702e6578616d706c65[.]exfil[.]telemetry-sync[.]example,657866696c2d626c6f636b2d3030362d66696e616e6365[.]exfil[.]telemetry-sync[.]example,6b65793d414b4941494f53464f444e4e3753594e544845[.]exfil[.]telemetry-sync[.]example --fields bytes_out,dns_query",
+            "reversible": true
+          }
+        ]
+      }
+    ]
+  },
+  "root_cause_and_lessons_learned": {
+    "root_causes": [
+      "Lack of strict DMARC p=reject enforcement allowed spoofed external remittance lure delivery.",
+      "Legacy authentication protocol allowed Entra ID sign-in with MFA bypass from anomalous IP.",
+      "Unrestricted PowerShell -EncodedCommand execution from Office child process (OUTLOOK.EXE).",
+      "Weak credential hygiene on Linux SSH service account (svc_deploy) and unrestricted sudo rule."
+    ],
+    "lessons_learned_recommendations": [
+      "Enforce DMARC reject policy and external sender warning banners.",
+      "Disable legacy authentication protocols in Entra ID and require phishing-resistant MFA.",
+      "Deploy Attack Surface Reduction (ASR) rules blocking Office-to-PowerShell child processes and enable Constrained Language Mode.",
+      "Enforce SSH key-only authentication, remove password auth, and restrict sudoers least-privilege.",
+      "Deploy egress DNS/HTTP proxy inspection with automated alerts on periodic low-jitter beaconing."
+    ]
+  },
+  "confirmed_findings": [
+    {
+      "finding_id": "EML-001",
+      "title": "Phishing Email Authentication Failure & Spoofed Reply-To Header",
+      "severity": "HIGH",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "confidence": 96,
+      "mitre_tactic": "Initial Access",
+      "mitre_technique_id": "T1566.001",
+      "mitre_technique_name": "Phishing: Spearphishing Attachment",
+      "kill_chain_stage": "Delivery",
+      "summary": "Email 'URGENT: Q4 Wire Remittance Verification Required (#INV-88412)' failed authentication (SPF=fail, DKIM=fail, DMARC=fail) with Reply-To domain mismatch (mail-relay-99[.]example != acme-support[.]example).",
+      "affected_hosts": [],
+      "affected_users": [
+        "Elena Vance <elena[.]vance@corp[.]example>"
+      ],
+      "indicators_defanged": [
+        "198[.]51[.]100[.]44",
+        "acme-support[.]example",
+        "c2-heartbeat[.]telemetry-sync[.]example",
+        "cdn-update[.]telemetry-sync[.]example",
+        "hxxp://cdn-update[.]telemetry-sync[.]example/portal/login",
+        "hxxp://cdn-update[.]telemetry-sync[.]example/stage2/invoice_viewer.ps1",
+        "mail-relay-99[.]example",
+        "mx1[.]corp[.]example",
+        "smtp-out[.]mail-relay-99[.]example"
+      ],
+      "evidence_refs": [
+        {
+          "evidence_id": "EVD-FCD8AFBFB839",
+          "source_file": "phishing_sample.eml",
+          "evidence_sha256": "fcd8afbfb839f8dd12770089602068454bcb982ea9d4d1c4eaa61bb73fe79709",
+          "record_indices": [
+            0
+          ],
+          "timestamps_utc": [
+            "Wed, 18 Nov 2026 08:15:00 +0000"
+          ]
+        }
+      ],
+      "recommended_action": "Quarantine message across tenant mailboxes and block sender domain/relay IP."
+    },
+    {
+      "finding_id": "EML-002",
+      "title": "Obfuscated Payload Staging Indicators Decoded in Phishing Artifact",
+      "severity": "HIGH",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "confidence": 95,
+      "mitre_tactic": "Defense Evasion",
+      "mitre_technique_id": "T1027",
+      "mitre_technique_name": "Obfuscated Files or Information",
+      "kill_chain_stage": "Weaponization",
+      "summary": "Static CyberChef decoder uncovered 2 obfuscated layer(s) containing staged URLs/domains.",
+      "affected_hosts": [],
+      "affected_users": [
+        "Elena Vance <elena[.]vance@corp[.]example>"
+      ],
+      "indicators_defanged": [
+        "hxxp://cdn-update[.]telemetry-sync[.]example/portal/login",
+        "hxxp://cdn-update[.]telemetry-sync[.]example/stage2/invoice_viewer.ps1",
+        "acme-support[.]example",
+        "c2-heartbeat[.]telemetry-sync[.]example",
+        "cdn-update[.]telemetry-sync[.]example",
+        "mail-relay-99[.]example",
+        "mx1[.]corp[.]example",
+        "smtp-out[.]mail-relay-99[.]example"
+      ],
+      "evidence_refs": [
+        {
+          "evidence_id": "EVD-FCD8AFBFB839",
+          "source_file": "phishing_sample.eml",
+          "evidence_sha256": "fcd8afbfb839f8dd12770089602068454bcb982ea9d4d1c4eaa61bb73fe79709",
+          "record_indices": [
+            0
+          ],
+          "timestamps_utc": [
+            "Wed, 18 Nov 2026 08:15:00 +0000"
+          ]
+        }
+      ],
+      "recommended_action": "Block decoded staging URLs/domains at web proxy and DNS sinkhole."
+    },
+    {
+      "finding_id": "SIEM-001",
+      "title": "Windows Brute-Force Login Followed by Privileged Logon",
+      "severity": "CRITICAL",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "confidence": 97,
+      "mitre_tactic": "Credential Access",
+      "mitre_technique_id": "T1110.001",
+      "mitre_technique_name": "Brute Force: Password Guessing",
+      "kill_chain_stage": "Exploitation",
+      "summary": "6 failed logons (Event 4625) from 192[.]0[.]2[.]88 followed by 2 successful/privileged logon event(s) (4624/4672).",
+      "affected_hosts": [
+        "WS-FIN-042"
+      ],
+      "affected_users": [
+        "CORP\\evance"
+      ],
+      "indicators_defanged": [
+        "192[.]0[.]2[.]88"
+      ],
+      "evidence_refs": [
+        {
+          "evidence_id": "EVD-E29A0EDCBDB5",
+          "source_file": "windows_sysmon_events.csv",
+          "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001",
+          "record_indices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "timestamps_utc": [
+            "2026-11-18T08:25:00Z",
+            "2026-11-18T08:25:04Z",
+            "2026-11-18T08:25:08Z",
+            "2026-11-18T08:25:12Z",
+            "2026-11-18T08:25:16Z",
+            "2026-11-18T08:25:20Z",
+            "2026-11-18T08:26:05Z",
+            "2026-11-18T08:26:06Z"
+          ]
+        }
+      ],
+      "recommended_action": "Reset compromised credentials, terminate active RDP/network sessions, and block source IP."
+    },
+    {
+      "finding_id": "SIEM-002",
+      "title": "Obfuscated PowerShell Execution Spawned by Office Client",
+      "severity": "HIGH",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "confidence": 98,
+      "mitre_tactic": "Execution",
+      "mitre_technique_id": "T1059.001",
+      "mitre_technique_name": "Command and Scripting Interpreter: PowerShell",
+      "kill_chain_stage": "Exploitation",
+      "summary": "Detected 2 encoded PowerShell process creation event(s). Decoded command: Write-Output 'SIMULATED_STAGE2=http://cdn-update.telemetry-sync.example/stage2/invoice_viewer.ps1';Write-Output 'SIMULATED_C2=203.0.113.99'",
+      "affected_hosts": [
+        "WS-FIN-042"
+      ],
+      "affected_users": [
+        "CORP\\evance"
+      ],
+      "indicators_defanged": [
+        "203[.]0[.]113[.]99",
+        "203[.]0[.]113[.]99"
+      ],
+      "evidence_refs": [
+        {
+          "evidence_id": "EVD-E29A0EDCBDB5",
+          "source_file": "windows_sysmon_events.csv",
+          "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001",
+          "record_indices": [
+            10,
+            11
+          ],
+          "timestamps_utc": [
+            "2026-11-18T08:30:00Z",
+            "2026-11-18T08:30:01Z"
+          ]
+        }
+      ],
+      "recommended_action": "Isolate host, inspect PowerShell scriptblock logs, and block staged download URLs."
+    },
+    {
+      "finding_id": "SIEM-003",
+      "title": "Endpoint Persistence Established via Scheduled Task, Service & Registry Run Key",
+      "severity": "CRITICAL",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "confidence": 98,
+      "mitre_tactic": "Persistence",
+      "mitre_technique_id": "T1053.005",
+      "mitre_technique_name": "Scheduled Task/Job: Scheduled Task",
+      "kill_chain_stage": "Installation",
+      "summary": "Correlated Windows Events 4698/7045 and Sysmon 11/13 (corroborated by KAPE Prefetch, Registry Run key, and Scheduled Task artifacts) confirm persistent staging of telemetry_agent.exe and SyncDiagSvc.",
+      "affected_hosts": [
+        "WS-FIN-042"
+      ],
+      "affected_users": [
+        "CORP\\evance",
+        "NT AUTHORITY\\SYSTEM"
+      ],
+      "indicators_defanged": [
+        "C:\\Users\\evance\\AppData\\Local\\Temp\\telemetry_agent.exe",
+        "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\TelemetrySync",
+        "SyncDiagSvc",
+        "\\TelemetrySyncDaily"
+      ],
+      "evidence_refs": [
+        {
+          "evidence_id": "EVD-E29A0EDCBDB5",
+          "source_file": "windows_sysmon_events.csv",
+          "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001",
+          "record_indices": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "timestamps_utc": [
+            "2026-11-18T08:31:00Z",
+            "2026-11-18T08:33:00Z",
+            "2026-11-18T08:34:00Z",
+            "2026-11-18T08:35:00Z"
+          ]
+        },
+        {
+          "evidence_id": "EVD-D99FF5138622",
+          "source_file": "kape_triage_bundle.json",
+          "evidence_sha256": "d99ff51386220b324eef9fd32640bad74d78407827c8b7b9e20b8e41f54bd56d",
+          "record_indices": [
+            1
+          ],
+          "timestamps_utc": [
+            "2026-11-18T09:15:00Z"
+          ]
+        }
+      ],
+      "recommended_action": "Disable TelemetrySyncDaily task, stop/delete SyncDiagSvc, and remove HKCU Run key."
+    },
+    {
+      "finding_id": "SIEM-004",
+      "title": "Internal SMB Lateral Movement Activity to WS-ENG-019",
+      "severity": "HIGH",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "confidence": 94,
+      "mitre_tactic": "Lateral Movement",
+      "mitre_technique_id": "T1021.002",
+      "mitre_technique_name": "Remote Services: SMB/Windows Admin Shares",
+      "kill_chain_stage": "Actions on Objectives",
+      "summary": "Observed telemetry_agent.exe invoking net.exe against \\\\WS-ENG-019\\ADMIN$ over TCP/445 followed by network logon (Event 4624) on WS-ENG-019.",
+      "affected_hosts": [
+        "WS-ENG-019",
+        "WS-FIN-042"
+      ],
+      "affected_users": [
+        "CORP\\evance"
+      ],
+      "indicators_defanged": [
+        "10[.]10[.]20[.]19"
+      ],
+      "evidence_refs": [
+        {
+          "evidence_id": "EVD-E29A0EDCBDB5",
+          "source_file": "windows_sysmon_events.csv",
+          "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001",
+          "record_indices": [
+            16,
+            17,
+            18
+          ],
+          "timestamps_utc": [
+            "2026-11-18T08:50:00Z",
+            "2026-11-18T08:50:03Z",
+            "2026-11-18T08:50:05Z"
+          ]
+        }
+      ],
+      "recommended_action": "Collect KAPE triage bundle from WS-ENG-019 and isolate both workstations."
+    },
+    {
+      "finding_id": "SIEM-006",
+      "title": "Linux SSH Brute-Force Compromise & Unauthorized Privilege Escalation",
+      "severity": "CRITICAL",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "confidence": 97,
+      "mitre_tactic": "Privilege Escalation",
+      "mitre_technique_id": "T1548.003",
+      "mitre_technique_name": "Abuse Elevation Control Mechanism: Sudo and Sudo Caching",
+      "kill_chain_stage": "Installation",
+      "summary": "8 failed SSH attempts from 192[.]0[.]2[.]88 preceded Accepted password for svc_deploy, /etc/shadow sudo read, and creation of backdoor local account backup_adm.",
+      "affected_hosts": [
+        "srv-app-01"
+      ],
+      "affected_users": [
+        "admin",
+        "backup_adm",
+        "root",
+        "svc_deploy",
+        "ubuntu"
+      ],
+      "indicators_defanged": [
+        "192[.]0[.]2[.]88"
+      ],
+      "evidence_refs": [
+        {
+          "evidence_id": "EVD-85F2AE5BE7A3",
+          "source_file": "linux_auth.log",
+          "evidence_sha256": "85f2ae5be7a3c32db2ecb8bfb4cb7f8703099c6e7ec36302f21d052c38c25840",
+          "record_indices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "timestamps_utc": [
+            "2026-11-18T08:37:00Z",
+            "2026-11-18T08:37:03Z",
+            "2026-11-18T08:37:06Z",
+            "2026-11-18T08:37:09Z",
+            "2026-11-18T08:37:12Z",
+            "2026-11-18T08:37:15Z",
+            "2026-11-18T08:37:18Z",
+            "2026-11-18T08:37:21Z",
+            "2026-11-18T08:38:10Z",
+            "2026-11-18T08:40:02Z",
+            "2026-11-18T08:41:04Z",
+            "2026-11-18T08:41:05Z"
+          ]
+        }
+      ],
+      "recommended_action": "Lock svc_deploy and backup_adm, rotate SSH keys/passwords, and audit srv-app-01."
+    },
+    {
+      "finding_id": "SIEM-007",
+      "title": "Cloud Account Compromise, Legacy MFA Bypass & Data Forwarding Rule",
+      "severity": "CRITICAL",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "confidence": 96,
+      "mitre_tactic": "Persistence",
+      "mitre_technique_id": "T1114.003",
+      "mitre_technique_name": "Email Collection: Email Forwarding Rule",
+      "kill_chain_stage": "Actions on Objectives",
+      "summary": "Anomalous high-risk Entra ID sign-in with bypassed MFA from 192[.]0[.]2[.]88 followed by Exchange New-InboxRule forwarding and AWS CreateAccessKey activity.",
+      "affected_hosts": [
+        "AWS",
+        "EntraID",
+        "ExchangeOnline"
+      ],
+      "affected_users": [
+        "elena[.]vance@corp[.]example"
+      ],
+      "indicators_defanged": [
+        "192[.]0[.]2[.]88",
+        "archive-drop@mail-relay-99[.]example"
+      ],
+      "evidence_refs": [
+        {
+          "evidence_id": "EVD-06B92F4BFD6B",
+          "source_file": "cloud_audit.json",
+          "evidence_sha256": "06b92f4bfd6b98c9afdbb42914f58a6ad8ef3014be27e8ff1fdda217d0452246",
+          "record_indices": [
+            2,
+            3,
+            4
+          ],
+          "timestamps_utc": [
+            "2026-11-18T08:43:00Z",
+            "2026-11-18T08:45:00Z",
+            "2026-11-18T08:47:00Z"
+          ]
+        }
+      ],
+      "recommended_action": "Revoke Entra ID tokens, disable legacy auth, remove InboxRule, and revoke AWS key."
+    },
+    {
+      "finding_id": "SIEM-008",
+      "title": "Endpoint Outbound Connections to Threat-Intel Flagged C2 Infrastructure",
+      "severity": "CRITICAL",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "confidence": 95,
+      "mitre_tactic": "Command and Control",
+      "mitre_technique_id": "T1071.001",
+      "mitre_technique_name": "Application Layer Protocol: Web Protocols",
+      "kill_chain_stage": "Command & Control",
+      "summary": "Sysmon Event ID 3 recorded 4 outbound connections from telemetry_agent.exe to offline threat-intel flagged IP(s): 203[.]0[.]113[.]99.",
+      "affected_hosts": [
+        "WS-FIN-042"
+      ],
+      "affected_users": [
+        "CORP\\evance"
+      ],
+      "indicators_defanged": [
+        "203[.]0[.]113[.]99"
+      ],
+      "evidence_refs": [
+        {
+          "evidence_id": "EVD-E29A0EDCBDB5",
+          "source_file": "windows_sysmon_events.csv",
+          "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001",
+          "record_indices": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "timestamps_utc": [
+            "2026-11-18T09:00:00Z",
+            "2026-11-18T09:01:00Z",
+            "2026-11-18T09:02:00Z",
+            "2026-11-18T09:03:00Z"
+          ]
+        }
+      ],
+      "recommended_action": "Block C2 IP/domain at perimeter firewall and terminate telemetry_agent.exe."
+    },
+    {
+      "finding_id": "PCAP-001",
+      "title": "Periodic Outbound HTTP Beaconing Detected",
+      "severity": "CRITICAL",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "confidence": 95,
+      "mitre_tactic": "Command and Control",
+      "mitre_technique_id": "T1071.001",
+      "mitre_technique_name": "Application Layer Protocol: Web Protocols",
+      "kill_chain_stage": "Command & Control",
+      "summary": "Observed 7 periodic TCP/8080 connections from 10[.]10[.]20[.]42 to 203[.]0[.]113[.]99 with mean interval 60.0s and jitter CV=0.0059.",
+      "affected_hosts": [
+        "10[.]10[.]20[.]42"
+      ],
+      "affected_users": [],
+      "indicators_defanged": [
+        "203[.]0[.]113[.]99",
+        "hxxp://c2-heartbeat[.]telemetry-sync[.]example:8080/api/v1/beacon?host=WS-FIN-042&seq=1",
+        "hxxp://c2-heartbeat[.]telemetry-sync[.]example:8080/api/v1/beacon?host=WS-FIN-042&seq=2",
+        "hxxp://c2-heartbeat[.]telemetry-sync[.]example:8080/api/v1/beacon?host=WS-FIN-042&seq=3",
+        "hxxp://c2-heartbeat[.]telemetry-sync[.]example:8080/api/v1/beacon?host=WS-FIN-042&seq=4",
+        "hxxp://c2-heartbeat[.]telemetry-sync[.]example:8080/api/v1/beacon?host=WS-FIN-042&seq=5",
+        "hxxp://c2-heartbeat[.]telemetry-sync[.]example:8080/api/v1/beacon?host=WS-FIN-042&seq=6",
+        "hxxp://c2-heartbeat[.]telemetry-sync[.]example:8080/api/v1/beacon?host=WS-FIN-042&seq=7"
+      ],
+      "evidence_refs": [
+        {
+          "evidence_id": "EVD-23CF9FEE3335",
+          "source_file": "c2_traffic.pcap",
+          "evidence_sha256": "23cf9fee3335da19e5f3c527247583380d6ef78e0e3ef6424950a72ce88fcee1",
+          "record_indices": [
+            9,
+            12,
+            15,
+            18,
+            21,
+            24,
+            27
+          ],
+          "timestamps_utc": [
+            "2026-11-18T09:00:40Z",
+            "2026-11-18T09:01:40Z",
+            "2026-11-18T09:02:40Z",
+            "2026-11-18T09:03:40Z",
+            "2026-11-18T09:04:40Z",
+            "2026-11-18T09:05:40Z",
+            "2026-11-18T09:06:40Z"
+          ]
+        }
+      ],
+      "recommended_action": "Block egress to 203[.]0[.]113[.]99 on TCP/8080 and isolate 10[.]10[.]20[.]42."
+    },
+    {
+      "finding_id": "PCAP-002",
+      "title": "High-Entropy / Hex-Encoded DNS Queries (DNS Tunneling Indicator)",
+      "severity": "HIGH",
+      "epistemic_status": "CONFIRMED_FINDING",
+      "confidence": 93,
+      "mitre_tactic": "Exfiltration",
+      "mitre_technique_id": "T1048.003",
+      "mitre_technique_name": "Exfiltration Over Alternative Protocol: DNS",
+      "kill_chain_stage": "Actions on Objectives",
+      "summary": "Detected 6 anomalous DNS queries with long/hex-encoded subdomains targeting exfiltration domain infrastructure.",
+      "affected_hosts": [
+        "10[.]10[.]20[.]42"
+      ],
+      "affected_users": [],
+      "indicators_defanged": [
+        "494e562d38383431322d776972652d72656d697474616e63[.]exfil[.]telemetry-sync[.]example",
+        "63322d73657373696f6e2d393931322d636865636b696e[.]exfil[.]telemetry-sync[.]example",
+        "656c656e612e76616e636540636f72702e6578616d706c65[.]exfil[.]telemetry-sync[.]example",
+        "657866696c2d626c6f636b2d3030362d66696e616e6365[.]exfil[.]telemetry-sync[.]example",
+        "6b65793d414b4941494f53464f444e4e3753594e544845[.]exfil[.]telemetry-sync[.]example",
+        "7376635f6465706c6f793a31302e31302e33302e31353a70[.]exfil[.]telemetry-sync[.]example"
+      ],
+      "evidence_refs": [
+        {
+          "evidence_id": "EVD-23CF9FEE3335",
+          "source_file": "c2_traffic.pcap",
+          "evidence_sha256": "23cf9fee3335da19e5f3c527247583380d6ef78e0e3ef6424950a72ce88fcee1",
+          "record_indices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "timestamps_utc": [
+            "2026-11-18T09:00:15Z",
+            "2026-11-18T09:00:18Z",
+            "2026-11-18T09:00:21Z",
+            "2026-11-18T09:00:24Z",
+            "2026-11-18T09:00:27Z",
+            "2026-11-18T09:00:30Z"
+          ]
+        }
+      ],
+      "recommended_action": "Sinkhole anomalous DNS parent domain and inspect host DNS client process."
+    }
+  ],
+  "hypotheses": [
+    {
+      "finding_id": "EML-003",
+      "title": "Targeted Financial Spearphishing Campaign Attribution",
+      "severity": "MEDIUM",
+      "epistemic_status": "HYPOTHESIS",
+      "confidence": 72,
+      "mitre_tactic": "Initial Access",
+      "mitre_technique_id": "T1566.002",
+      "mitre_technique_name": "Phishing: Spearphishing Link",
+      "kill_chain_stage": "Delivery",
+      "summary": "Invoice-themed lure and relay infrastructure suggest a targeted financial spearphishing campaign aimed at compromising victim credentials and staging stage-2 tooling; requires correlation with endpoint and cloud login telemetry to confirm execution.",
+      "affected_hosts": [],
+      "affected_users": [
+        "Elena Vance <elena[.]vance@corp[.]example>"
+      ],
+      "indicators_defanged": [
+        "hxxp://cdn-update[.]telemetry-sync[.]example/portal/login",
+        "hxxp://cdn-update[.]telemetry-sync[.]example/stage2/invoice_viewer.ps1"
+      ],
+      "evidence_refs": [
+        {
+          "evidence_id": "EVD-FCD8AFBFB839",
+          "source_file": "phishing_sample.eml",
+          "evidence_sha256": "fcd8afbfb839f8dd12770089602068454bcb982ea9d4d1c4eaa61bb73fe79709",
+          "record_indices": [
+            0
+          ],
+          "timestamps_utc": [
+            "Wed, 18 Nov 2026 08:15:00 +0000"
+          ]
+        }
+      ],
+      "recommended_action": "Correlate recipient email activity against endpoint process and cloud sign-in logs."
+    },
+    {
+      "finding_id": "SIEM-005",
+      "title": "Potential Secondary Implant Execution on WS-ENG-019",
+      "severity": "MEDIUM",
+      "epistemic_status": "HYPOTHESIS",
+      "confidence": 65,
+      "mitre_tactic": "Lateral Movement",
+      "mitre_technique_id": "T1021.002",
+      "mitre_technique_name": "Remote Services: SMB/Windows Admin Shares",
+      "kill_chain_stage": "Actions on Objectives",
+      "summary": "Network logon and ADMIN$ access on WS-ENG-019 were observed, but no Sysmon process creation telemetry from WS-ENG-019 is present in this dataset; full execution on WS-ENG-019 remains an unverified hypothesis pending endpoint triage.",
+      "affected_hosts": [
+        "WS-ENG-019"
+      ],
+      "affected_users": [
+        "CORP\\evance"
+      ],
+      "indicators_defanged": [],
+      "evidence_refs": [
+        {
+          "evidence_id": "EVD-E29A0EDCBDB5",
+          "source_file": "windows_sysmon_events.csv",
+          "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001",
+          "record_indices": [
+            16,
+            17,
+            18
+          ],
+          "timestamps_utc": [
+            "2026-11-18T08:50:00Z",
+            "2026-11-18T08:50:03Z",
+            "2026-11-18T08:50:05Z"
+          ]
+        }
+      ],
+      "recommended_action": "Acquire Sysmon logs and KAPE triage from WS-ENG-019."
+    },
+    {
+      "finding_id": "SIEM-009",
+      "title": "Unified Multi-Stage Intrusion Attribution Across Endpoint, Linux & Cloud",
+      "severity": "HIGH",
+      "epistemic_status": "HYPOTHESIS",
+      "confidence": 80,
+      "mitre_tactic": "Initial Access",
+      "mitre_technique_id": "T1078",
+      "mitre_technique_name": "Valid Accounts",
+      "kill_chain_stage": "Actions on Objectives",
+      "summary": "Shared attacker IP infrastructure (192[.]0[.]2[.]88) across Windows RDP, Linux SSH, and Entra ID/AWS suggests a single coordinated intrusion operator who harvested credentials via phishing before pivoting cross-platform.",
+      "affected_hosts": [
+        "AWS",
+        "EntraID",
+        "ExchangeOnline",
+        "WS-ENG-019",
+        "WS-FIN-042",
+        "srv-app-01"
+      ],
+      "affected_users": [
+        "CORP\\evance",
+        "svc_deploy",
+        "elena[.]vance@corp[.]example"
+      ],
+      "indicators_defanged": [
+        "192[.]0[.]2[.]88"
+      ],
+      "evidence_refs": [
+        {
+          "evidence_id": "EVD-E29A0EDCBDB5",
+          "source_file": "windows_sysmon_events.csv",
+          "evidence_sha256": "e29a0edcbdb5ebd8fd505da78514c2c667d04bb0d65a401657f4e5a104c78001",
+          "record_indices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "timestamps_utc": [
+            "2026-11-18T08:25:00Z",
+            "2026-11-18T08:25:04Z",
+            "2026-11-18T08:25:08Z",
+            "2026-11-18T08:25:12Z",
+            "2026-11-18T08:25:16Z",
+            "2026-11-18T08:25:20Z",
+            "2026-11-18T08:26:05Z",
+            "2026-11-18T08:26:06Z"
+          ]
+        },
+        {
+          "evidence_id": "EVD-85F2AE5BE7A3",
+          "source_file": "linux_auth.log",
+          "evidence_sha256": "85f2ae5be7a3c32db2ecb8bfb4cb7f8703099c6e7ec36302f21d052c38c25840",
+          "record_indices": [
+            2,
+            3
+          ],
+          "timestamps_utc": [
+            "2026-11-18T08:37:00Z",
+            "2026-11-18T08:37:03Z"
+          ]
+        }
+      ],
+      "recommended_action": "Conduct enterprise-wide password rotation and audit all privileged sessions since incident start."
+    },
+    {
+      "finding_id": "PCAP-003",
+      "title": "Suspected Coordinated C2 Channel & Staged Data Exfiltration",
+      "severity": "HIGH",
+      "epistemic_status": "HYPOTHESIS",
+      "confidence": 78,
+      "mitre_tactic": "Exfiltration",
+      "mitre_technique_id": "T1041",
+      "mitre_technique_name": "Exfiltration Over C2 Channel",
+      "kill_chain_stage": "Actions on Objectives",
+      "summary": "Hex-decoded DNS query labels and HTTP beacon URIs suggest staged credential and invoice metadata exfiltration over dual C2/DNS channels; total exfiltrated data scope beyond captured packets remains unverified.",
+      "affected_hosts": [
+        "10[.]10[.]20[.]42"
+      ],
+      "affected_users": [],
+      "indicators_defanged": [
+        "203[.]0[.]113[.]99",
+        "494e562d38383431322d776972652d72656d697474616e63[.]exfil[.]telemetry-sync[.]example",
+        "63322d73657373696f6e2d393931322d636865636b696e[.]exfil[.]telemetry-sync[.]example",
+        "656c656e612e76616e636540636f72702e6578616d706c65[.]exfil[.]telemetry-sync[.]example",
+        "657866696c2d626c6f636b2d3030362d66696e616e6365[.]exfil[.]telemetry-sync[.]example",
+        "6b65793d414b4941494f53464f444e4e3753594e544845[.]exfil[.]telemetry-sync[.]example",
+        "7376635f6465706c6f793a31302e31302e33302e31353a70[.]exfil[.]telemetry-sync[.]example",
+        "c2-heartbeat[.]telemetry-sync[.]example"
+      ],
+      "evidence_refs": [
+        {
+          "evidence_id": "EVD-23CF9FEE3335",
+          "source_file": "c2_traffic.pcap",
+          "evidence_sha256": "23cf9fee3335da19e5f3c527247583380d6ef78e0e3ef6424950a72ce88fcee1",
+          "record_indices": [],
+          "timestamps_utc": [
+            "2026-11-18T09:00:00Z",
+            "2026-11-18T09:06:40Z"
+          ]
+        }
+      ],
+      "recommended_action": "Perform full memory/disk inspection on source host and review firewall flow logs."
+    }
+  ]
+}

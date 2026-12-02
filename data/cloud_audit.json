@@ -1,0 +1,50 @@
+[
+  {
+    "timestamp_utc": "2026-11-18T08:16:00Z",
+    "provider": "EntraID",
+    "event_name": "UserLoggedIn",
+    "user_principal": "elena.vance@corp.example",
+    "src_ip": "10.10.20.42",
+    "country": "US",
+    "mfa_status": "passed",
+    "risk_level": "low",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+    "details": "Normal corporate workstation sign-in"
+  },
+  {
+    "timestamp_utc": "2026-11-18T08:43:00Z",
+    "provider": "EntraID",
+    "event_name": "UserLoggedIn",
+    "user_principal": "elena.vance@corp.example",
+    "src_ip": "192.0.2.88",
+    "country": "XZ",
+    "mfa_status": "bypassed_legacy_auth",
+    "risk_level": "high",
+    "user_agent": "python-requests/2.31.0-sim",
+    "details": "Impossible travel / legacy IMAP auth bypass from foreign IP 192.0.2.88"
+  },
+  {
+    "timestamp_utc": "2026-11-18T08:45:00Z",
+    "provider": "ExchangeOnline",
+    "event_name": "New-InboxRule",
+    "user_principal": "elena.vance@corp.example",
+    "src_ip": "192.0.2.88",
+    "country": "XZ",
+    "mfa_status": "session_token",
+    "risk_level": "high",
+    "user_agent": "ExchangeAdminSession",
+    "details": "RuleName=ArchiveInvoices ForwardTo=archive-drop@mail-relay-99.example DeleteMessage=True"
+  },
+  {
+    "timestamp_utc": "2026-11-18T08:47:00Z",
+    "provider": "AWS",
+    "event_name": "CreateAccessKey",
+    "user_principal": "elena.vance@corp.example",
+    "src_ip": "192.0.2.88",
+    "country": "XZ",
+    "mfa_status": "assumed_role",
+    "risk_level": "high",
+    "user_agent": "aws-cli/2.15.0-sim",
+    "details": "Created secondary IAM access key AKIAIOSFODNN7SYNTHETIC for svc-finance-export"
+  }
+]

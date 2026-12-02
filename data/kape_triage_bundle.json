@@ -1,0 +1,61 @@
+{
+  "collection_metadata": {
+    "tool": "KAPE-Synthetic-Collector",
+    "hostname": "WS-FIN-042",
+    "domain": "CORP.LOCAL",
+    "ip_address": "10.10.20.42",
+    "collected_utc": "2026-11-18T09:15:00Z"
+  },
+  "prefetch": [
+    {
+      "executable": "OUTLOOK.EXE",
+      "prefetch_file": "OUTLOOK.EXE-5F2C9011.pf",
+      "run_count": 42,
+      "last_run_utc": "2026-11-18T08:29:00Z",
+      "path": "C:\\Program Files\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE"
+    },
+    {
+      "executable": "POWERSHELL.EXE",
+      "prefetch_file": "POWERSHELL.EXE-A1B2C3D4.pf",
+      "run_count": 3,
+      "last_run_utc": "2026-11-18T08:30:00Z",
+      "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "executable": "TELEMETRY_AGENT.EXE",
+      "prefetch_file": "TELEMETRY_AGENT.EXE-99AA11BB.pf",
+      "run_count": 5,
+      "last_run_utc": "2026-11-18T09:03:00Z",
+      "path": "C:\\Users\\evance\\AppData\\Local\\Temp\\telemetry_agent.exe",
+      "sha256": "886e1d727370f872076595de7e7e0a18cd6548b36a58127a8531fda68e6fbba4"
+    }
+  ],
+  "registry_run_keys": [
+    {
+      "hive": "HKCU",
+      "key_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "value_name": "TelemetrySync",
+      "value_data": "C:\\Users\\evance\\AppData\\Local\\Temp\\telemetry_agent.exe",
+      "last_write_utc": "2026-11-18T08:35:00Z"
+    }
+  ],
+  "scheduled_tasks": [
+    {
+      "task_name": "\\TelemetrySyncDaily",
+      "author": "CORP\\evance",
+      "created_utc": "2026-11-18T08:33:00Z",
+      "trigger": "OnLogon",
+      "action_exec": "C:\\Users\\evance\\AppData\\Local\\Temp\\telemetry_agent.exe",
+      "enabled": true
+    }
+  ],
+  "services": [
+    {
+      "service_name": "SyncDiagSvc",
+      "image_path": "C:\\ProgramData\\SyncHelper\\svc_host.exe",
+      "start_type": "Auto",
+      "installed_utc": "2026-11-18T08:34:00Z",
+      "sha256": "751766f87df51a8008abe54e737778c20de08de8712d96d5819bc33696b7361e"
+    }
+  ]
+}

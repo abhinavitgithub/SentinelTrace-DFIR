@@ -1,0 +1,14 @@
+Nov 18 08:20:00 srv-app-01 sshd[4102]: Accepted publickey for ops_admin from 10.10.5.12 port 49810 ssh2
+Nov 18 08:37:00 srv-app-01 sshd[4200]: Failed password for invalid user root from 192.0.2.88 port 52100 ssh2
+Nov 18 08:37:03 srv-app-01 sshd[4201]: Failed password for invalid user admin from 192.0.2.88 port 52101 ssh2
+Nov 18 08:37:06 srv-app-01 sshd[4202]: Failed password for invalid user ubuntu from 192.0.2.88 port 52102 ssh2
+Nov 18 08:37:09 srv-app-01 sshd[4203]: Failed password for svc_deploy from 192.0.2.88 port 52103 ssh2
+Nov 18 08:37:12 srv-app-01 sshd[4204]: Failed password for invalid user root from 192.0.2.88 port 52104 ssh2
+Nov 18 08:37:15 srv-app-01 sshd[4205]: Failed password for invalid user admin from 192.0.2.88 port 52105 ssh2
+Nov 18 08:37:18 srv-app-01 sshd[4206]: Failed password for invalid user ubuntu from 192.0.2.88 port 52106 ssh2
+Nov 18 08:37:21 srv-app-01 sshd[4207]: Failed password for svc_deploy from 192.0.2.88 port 52107 ssh2
+Nov 18 08:38:10 srv-app-01 sshd[4250]: Accepted password for svc_deploy from 192.0.2.88 port 52199 ssh2
+Nov 18 08:38:11 srv-app-01 sshd[4250]: pam_unix(sshd:session): session opened for user svc_deploy(uid=1004) by (uid=0)
+Nov 18 08:40:02 srv-app-01 sudo: svc_deploy : user NOT in sudoers ; TTY=pts/1 ; PWD=/home/svc_deploy ; USER=root ; COMMAND=/bin/cat /etc/shadow
+Nov 18 08:41:04 srv-app-01 sudo: svc_deploy : TTY=pts/1 ; PWD=/home/svc_deploy ; USER=root ; COMMAND=/usr/sbin/useradd -m -s /bin/bash backup_adm
+Nov 18 08:41:05 srv-app-01 useradd[4312]: new user: name=backup_adm, UID=1009, GID=1009, home=/home/backup_adm, shell=/bin/bash
